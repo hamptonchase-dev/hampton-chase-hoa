@@ -9,7 +9,7 @@ const CATEGORIES = [
   "Bylaws",
   "Rules & Architectural Guidelines",
   "ARC Forms",
-  "Meeting Minutes",
+  "Meeting Notes",
 ] as const;
 const docs = await getCollection("documents");
 const grouped = CATEGORIES.map((category) => ({
@@ -20,8 +20,8 @@ const grouped = CATEGORIES.map((category) => ({
     .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title)),
 }));
 ---
-<Base title="Documents" description="Hampton Chase HOA governing documents, rules, forms, and meeting minutes.">
-  <PageHeader title="Documents" intro="Governing documents, rules, forms, and minutes in one place. Most document requests can be answered right here." />
+<Base title="Documents" description="Hampton Chase HOA governing documents, rules, forms, and meeting notes.">
+  <PageHeader title="Documents" intro="Governing documents, rules, forms, and meeting notes in one place. Most document requests can be answered right here." />
   <div class="mx-auto max-w-4xl px-4 mt-8 space-y-8">
     <p class="placeholder-note">Files marked <strong>Placeholder</strong> are stand-ins. The board will replace them with the official HOA documents.</p>
 

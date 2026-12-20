@@ -26,7 +26,7 @@ const documents = defineCollection({
       "Bylaws",
       "Rules & Architectural Guidelines",
       "ARC Forms",
-      "Meeting Minutes",
+      "Meeting Notes",
     ]),
     description: z.string().optional(),
     year: z.number().optional(),
