@@ -27,7 +27,6 @@ const documents = defineCollection({
       "Rules & Architectural Guidelines",
       "ARC Forms",
       "Meeting Minutes",
-      "Financials",
     ]),
     description: z.string().optional(),
     year: z.number().optional(),

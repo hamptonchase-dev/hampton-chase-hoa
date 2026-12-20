@@ -10,7 +10,6 @@ const CATEGORIES = [
   "Rules & Architectural Guidelines",
   "ARC Forms",
   "Meeting Minutes",
-  "Financials",
 ] as const;
 const docs = await getCollection("documents");
 const grouped = CATEGORIES.map((category) => ({
@@ -44,7 +43,6 @@ const grouped = CATEGORIES.map((category) => ({
         {grouped.map((g) => (
           <section data-category={g.slug} aria-labelledby={"cat-" + g.slug}>
             <h3 id={"cat-" + g.slug} class="text-2xl font-bold">{g.category}</h3>
-            {g.category === "Financials" && <p class="mt-1 text-sm text-muted">Financial documents are available to members on request.</p>}
             {g.items.length === 0 ? <p class="mt-2 text-muted">No documents yet.</p> : (
               <ul class="mt-3 space-y-3">
                 {g.items.map((d) => (
@@ -60,7 +58,7 @@ const grouped = CATEGORIES.map((category) => ({
                     </div>
                     <div class="mt-3 sm:mt-0 shrink-0" data-pagefind-ignore>
                       {d.data.access === "restricted" ? (
-                        <a class="btn" href={SITE.mailto("Financial Documents Access Request")}>Request Access</a>
+                        <a class="btn" href={SITE.mailto("Document Access Request")}>Request Access</a>
                       ) : d.data.url ? (
                         <a class="btn" href={d.data.url}>Open<span class="sr-only"> {d.data.title}</span></a>
                       ) : null}
