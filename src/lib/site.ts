@@ -22,7 +22,6 @@ export const NAV = [
     label: "Community",
     children: [
       { href: "/new-residents", label: "New Residents" },
-      { href: "/trash-recycling", label: "Trash & Recycling" },
       { href: "/local-resources", label: "Local Resources" },
       { href: "/gallery", label: "Photo Gallery" },
     ],

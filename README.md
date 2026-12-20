@@ -2,7 +2,7 @@
 
 Static community site for Hampton Chase HOA (Marietta, GA, Cobb County). Built with **Astro** (static output), **Tailwind CSS**, and **Pagefind** (free client-side search). Hosting cost is $0 on Cloudflare Pages.
 
-Pages: Home, Documents, Announcements, Calendar, New Residents, Trash & Recycling, Local Resources, Photo Gallery, Board & Contact.
+Pages: Home, Documents, Announcements, Calendar, New Residents, Local Resources, Photo Gallery, Board & Contact.
 
 ## Local development
 
@@ -84,9 +84,9 @@ One JSON file per meeting or deadline (`title`, `date`, `time`, `type`, `locatio
 
 Residents submit photos by email (hamptonchase@gmail.com, subject "Community Photo Submission"); the board approves before posting.
 
-### Board roster and management company
+### Board roster
 
-Edit the placeholders in `src/pages/board.astro` (names, term end dates, management company name, portal URL, phone). Do not list personal emails or phone numbers.
+Edit the placeholders in `src/pages/board.astro` (names and term end dates). Do not list personal emails or phone numbers.
 
 ## Structure
 

@@ -12,7 +12,7 @@ const roster = [
   { position: "ARC Chair", name: "[ARC Chair Name]", term: "[Term End]" },
 ];
 ---
-<Base title="Board & Contact" description="Hampton Chase HOA board roster, contact information, and management company details.">
+<Base title="Board & Contact" description="Hampton Chase HOA board roster, and contact information.">
   <PageHeader title="Board & Contact" intro="Who serves on the board and how to reach us." />
   <div class="mx-auto max-w-4xl px-4 mt-8 space-y-10">
     <section aria-labelledby="roster-h">
@@ -49,15 +49,5 @@ const roster = [
       </ul>
     </section>
 
-    <section id="management" aria-labelledby="mgmt-h" class="card !border-forest-600 !border-2 scroll-mt-6">
-      <h2 id="mgmt-h" class="text-2xl font-bold">Management Company &amp; Payments</h2>
-      <p class="mt-2">For dues, payments, closing letters, and account issues, please contact the management company directly. This keeps your request with the people who can see your account.</p>
-      <dl class="mt-4 grid gap-3 sm:grid-cols-[12rem_1fr]">
-        <dt class="font-semibold">Management company</dt><dd>[Management Company Name]</dd>
-        <dt class="font-semibold">Payment &amp; account portal</dt><dd>[Management Portal URL]</dd>
-        <dt class="font-semibold">Phone</dt><dd>[Management Phone]</dd>
-      </dl>
-      <p class="placeholder-note mt-4">Placeholder: replace the bracketed details in <code>src/pages/board.astro</code> once the board provides them.</p>
-    </section>
   </div>
 </Base>

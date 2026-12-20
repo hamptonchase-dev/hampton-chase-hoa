@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { SITE } from "../lib/site";
 ---
-<Base title="New Residents" description="Welcome to Hampton Chase. Welcome packet, key rules overview, portal access, and contacts.">
+<Base title="New Residents" description="Welcome to Hampton Chase. Welcome packet, key rules overview, and contacts.">
   <PageHeader title="New Residents" intro="Welcome to Hampton Chase! Here is what to know in your first weeks." />
   <div class="mx-auto max-w-4xl px-4 mt-8 prose-simple">
     <h2>Welcome packet</h2>
@@ -15,26 +15,16 @@ import { SITE } from "../lib/site";
     <ul>
       <li><strong>Architectural approval:</strong> Exterior changes (such as fences, paint, additions, or major landscaping) generally need review before work starts. Use the <a href="/documents">ARC request form</a> and check the <a href="/calendar">calendar</a> for submission deadlines.</li>
       <li><strong>Parking:</strong> Review the parking rules in the Rules &amp; Regulations for guest, street, and driveway parking.</li>
-      <li><strong>Trash cans:</strong> Check the rules for when cans go out and where they are stored. See <a href="/trash-recycling">Trash &amp; Recycling</a> for pickup information.</li>
+      <li><strong>Trash cans:</strong> Check the rules for when cans go out and where they are stored.</li>
       <li><strong>Landscaping:</strong> Yard upkeep expectations are described in the governing documents and architectural guidelines.</li>
     </ul>
     <p class="placeholder-note">[Board: add or adjust this summary to match the official rules.]</p>
 
-    <h2>Set up management portal access</h2>
-    <ol class="list-decimal pl-6 mb-4">
-      <li>Find the portal address and management company contact on the <a href="/board#management">Board &amp; Contact</a> page.</li>
-      <li>Register with your property address and the information the management company requests.</li>
-      <li>Use the portal for dues, payments, and account questions.</li>
-    </ol>
-    <p class="placeholder-note">[Add step-by-step portal registration instructions once the management company is confirmed.]</p>
-
     <h2>Essential contacts</h2>
     <ul>
       <li>Board of Directors: <a href={SITE.mailto("New Resident Question")}>{SITE.email}</a></li>
-      <li>Management company (dues, payments, account issues): <a href="/board#management">see Board &amp; Contact</a></li>
-      <li>Trash and recycling: <a href="/trash-recycling">Trash &amp; Recycling</a></li>
       <li>Emergency alerts: <a href={SITE.links.cobbEma} rel="noopener">Cobb County Emergency Management</a></li>
-      <li>Electric, gas, and water providers: <a href="/local-resources">Local Resources</a></li>
+      <li>Electric, gas, and other local providers: <a href="/local-resources">Local Resources</a></li>
     </ul>
     <p>In an emergency, call 911.</p>
   </div>

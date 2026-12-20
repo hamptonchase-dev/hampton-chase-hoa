@@ -16,9 +16,8 @@ const upcoming = (await getCollection("events"))
 
 const quick = [
   { href: "/documents", title: "Governing Documents", text: "CC&Rs, bylaws, rules, and ARC forms.", icon: "M6 3h9l4 4v14H6z M14 3v5h5" },
-  { href: "/board#management", title: "Management Portal", text: "Dues, payments, and account issues.", icon: "M3 10h18 M5 10v9 M19 10v9 M12 10v9 M2 20h20 M12 3l10 6H2z" },
-  { href: "/trash-recycling", title: "Trash & Recycling", text: "Pickup schedules and holiday changes.", icon: "M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13" },
-  { href: "/new-residents", title: "New Residents", text: "Welcome packet and key rules.", icon: "M3 12l9-8 9 8 M5 10v10h14V10" },
+  { href: "/new-residents", title: "New Residents", text: "Welcome info and key rules.", icon: "M3 12l9-8 9 8 M5 10v10h14V10" },
+  { href: "/board", title: "Board & Contact", text: "Meet the board and get in touch.", icon: "M4 5h16v11H9l-5 4z" },
 ];
 ---
 <Base title="Hampton Chase HOA">
@@ -37,7 +36,7 @@ const quick = [
   <div class="mx-auto max-w-6xl px-4">
     <section aria-labelledby="quick-h" class="-mt-6 relative">
       <h2 id="quick-h" class="sr-only">Quick links</h2>
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="grid gap-4 md:grid-cols-3">
         {quick.map((q) => (
           <li>
             <a href={q.href} class="card flex h-full gap-3 no-underline hover:border-forest-600 hover:shadow-md">
