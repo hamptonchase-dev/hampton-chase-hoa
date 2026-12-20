@@ -5,30 +5,29 @@ import { SITE } from "../lib/site";
 
 // Positions and names are placeholders until the board supplies real details.
 const roster = [
-  { position: "President", name: "[President Name]", term: "[Term End]" },
-  { position: "Vice President", name: "[Vice President Name]", term: "[Term End]" },
-  { position: "Treasurer", name: "[Treasurer Name]", term: "[Term End]" },
-  { position: "Secretary", name: "[Secretary Name]", term: "[Term End]" },
+  { position: "President", name: "[President Name]" },
+  { position: "Vice President", name: "[Vice President Name]" },
+  { position: "Treasurer", name: "[Treasurer Name]" },
+  { position: "Secretary", name: "[Secretary Name]" },
 ];
 ---
-<Base title="Board & Contact" description="Hampton Chase HOA board roster, and contact information.">
+<Base title="Board & Contact" description="Hampton Chase HOA board roster and contact information.">
   <PageHeader title="Board & Contact" intro="Who serves on the board and how to reach us." />
   <div class="mx-auto max-w-4xl px-4 mt-8 space-y-10">
     <section aria-labelledby="roster-h">
       <h2 id="roster-h" class="text-2xl font-bold">Board of Directors</h2>
-      <p class="placeholder-note mt-3">Names and term dates are placeholders until the board confirms them.</p>
+      <p class="placeholder-note mt-3">Names are placeholders until the board confirms them.</p>
       <div class="mt-4 overflow-x-auto card !p-0">
         <table class="w-full text-left">
-          <caption class="sr-only">Board roster: position, name, and term end</caption>
+          <caption class="sr-only">Board roster: position and name</caption>
           <thead class="bg-forest-100 text-forest-900">
-            <tr><th scope="col" class="px-4 py-3">Position</th><th scope="col" class="px-4 py-3">Name</th><th scope="col" class="px-4 py-3">Term ends</th></tr>
+            <tr><th scope="col" class="px-4 py-3">Position</th><th scope="col" class="px-4 py-3">Name</th></tr>
           </thead>
           <tbody>
             {roster.map((r) => (
               <tr class="border-t border-stone-line">
                 <th scope="row" class="px-4 py-3 font-semibold">{r.position}</th>
                 <td class="px-4 py-3">{r.name}</td>
-                <td class="px-4 py-3">{r.term}</td>
               </tr>
             ))}
           </tbody>
