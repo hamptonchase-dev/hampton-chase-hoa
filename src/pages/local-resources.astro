@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../lib/site";
+
+const contractors = (await getCollection("contractors")).sort((a, b) => a.data.trade.localeCompare(b.data.trade));
+---
+<Base title="Local Resources" description="Neighbor-recommended contractors, utilities, parks, and recycling information.">
+  <PageHeader title="Local Resources" intro="Helpful contacts and places near Hampton Chase. Reviewed and updated quarterly." />
+  <div class="mx-auto max-w-4xl px-4 mt-8 prose-simple">
+    <section aria-labelledby="con-h">
+      <h2 id="con-h" class="!mt-0">Neighbor-recommended contractors</h2>
+      <p class="placeholder-note"><strong>Disclaimer:</strong> Listings are resident-submitted recommendations. They are not HOA endorsements or warranties. Please do your own research, check licenses and insurance, and get multiple quotes.</p>
+      <ul class="!list-none !pl-0 grid gap-4 sm:grid-cols-2 mt-4">
+        {contractors.map((c) => (
+          <li class="card !mb-0">
+            <p class="font-bold text-forest-900 text-lg">{c.data.name}</p>
+            <p><span class="badge">{c.data.trade}</span>{c.data.placeholder && <span class="badge badge-warn ml-2">Placeholder</span>}</p>
+            <p class="mt-2">{c.data.note}</p>
+            {c.data.contact && <p class="text-sm text-muted">{c.data.contact}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4"><a class="btn" href={SITE.mailto("Contractor Recommendation")}>Submit a Contractor Recommendation</a></p>
+      <p class="text-sm text-muted mt-2">Include the business name, trade, contact info, and a brief note about your experience. The board reviews submissions quarterly or as needed.</p>
+    </section>
+
+    <h2>Utilities</h2>
+    <ul>
+      <li><strong>Electric:</strong> <a href="https://www.cobbemc.com" rel="noopener">Cobb EMC</a> (confirm this is your provider)</li>
+      <li><strong>Natural gas:</strong> <a href="https://www.gassouth.com" rel="noopener">Gas South</a> (confirm this is your provider)</li>
+      <li><strong>Water / sewer:</strong> [Water/Sewer Provider and link]</li>
+      <li><strong>Trash and recycling:</strong> <a href="/trash-recycling">Trash &amp; Recycling</a></li>
+    </ul>
+
+    <h2>Nearby parks</h2>
+    <ul>
+      <li><a href="https://www.cobbcounty.org/parks" rel="noopener">Cobb County Parks, Recreation &amp; Cultural Affairs</a></li>
+      <li><a href="https://www.nps.gov/kemo" rel="noopener">Kennesaw Mountain National Battlefield Park</a></li>
+      <li>[Add favorite nearby Marietta or Cobb parks]</li>
+    </ul>
+
+    <h2>Recycling rules</h2>
+    <p>Accepted materials differ by provider. Check the official source for your address:</p>
+    <ul>
+      <li><a href={SITE.links.cobbGarbage} rel="noopener">Cobb County Garbage Collection</a></li>
+      <li><a href={SITE.links.mariettaSanitation} rel="noopener">City of Marietta Sanitation</a></li>
+    </ul>
+
+    <h2>Emergency &amp; weather</h2>
+    <ul>
+      <li><a href={SITE.links.cobbEma} rel="noopener">Cobb County Emergency Management</a></li>
+      <li><a href={SITE.links.nws} rel="noopener">National Weather Service forecast</a></li>
+    </ul>
+  </div>
+</Base>

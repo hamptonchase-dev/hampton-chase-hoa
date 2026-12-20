@@ -1,0 +1,21 @@
+---
+import { render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../lib/dates";
+
+interface Props { entry: CollectionEntry<"announcements">; archived?: boolean }
+const { entry, archived = false } = Astro.props;
+const { title, date, expires, category, pinned, sample } = entry.data;
+const { Content } = await render(entry);
+---
+<article class="card" id={entry.id}>
+  <div class="flex flex-wrap items-center gap-2 text-sm">
+    <span class="badge">{category}</span>
+    {pinned && !archived && <span class="badge badge-warn">Pinned</span>}
+    {sample && <span class="badge badge-warn">Sample notice</span>}
+    <time datetime={date} class="text-muted">Posted {formatDate(date)}</time>
+    {expires && <span class="text-muted">&middot; {archived ? "Expired" : "Expires"} {formatDate(expires)}</span>}
+  </div>
+  <h3 class="mt-2 text-xl font-bold">{title}</h3>
+  <div class="prose-simple mt-2"><Content /></div>
+</article>

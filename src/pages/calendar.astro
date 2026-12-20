@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../lib/site";
+import { formatDate, todayISO } from "../lib/dates";
+
+// Paste your public Google Calendar embed URL between the quotes, e.g.
+// "https://calendar.google.com/calendar/embed?src=...&ctz=America%2FNew_York"
+const GOOGLE_CALENDAR_EMBED_URL = "";
+
+const today = todayISO();
+const events = (await getCollection("events"))
+  .filter((e) => e.data.date >= today)
+  .sort((a, b) => a.data.date.localeCompare(b.data.date));
+---
+<Base title="Calendar" description="Hampton Chase HOA board meetings, annual meeting, and deadlines.">
+  <PageHeader title="Calendar" intro="Board meetings, the annual meeting, and architectural and election deadlines." />
+  <div class="mx-auto max-w-4xl px-4 mt-8 space-y-10">
+    <p class="placeholder-note"><strong>Placeholder dates.</strong> The dates, times, and locations below are samples. The board will confirm real dates before they are relied upon.</p>
+
+    <section aria-labelledby="list-h">
+      <h2 id="list-h" class="text-2xl font-bold">Upcoming dates</h2>
+      {events.length === 0 ? <p class="mt-3 text-muted">No upcoming dates posted.</p> : (
+        <ul class="mt-4 space-y-3">
+          {events.map((e) => (
+            <li class="card sm:flex sm:gap-5">
+              <div class="sm:w-48 shrink-0">
+                <p class="font-bold text-clay"><time datetime={e.data.date}>{formatDate(e.data.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}</time></p>
+                {e.data.time && <p class="text-sm text-muted">{e.data.time}</p>}
+              </div>
+              <div>
+                <p class="font-bold text-forest-900">{e.data.title}</p>
+                <p class="text-sm"><span class="badge">{e.data.type}</span>{e.data.location && <span class="ml-2 text-muted">{e.data.location}</span>}</p>
+                {e.data.note && <p class="mt-1 text-sm text-muted">{e.data.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section aria-labelledby="gcal-h">
+      <h2 id="gcal-h" class="text-2xl font-bold">Google Calendar</h2>
+      {!GOOGLE_CALENDAR_EMBED_URL && (
+      <div class="card mt-4 border-dashed">
+        <p class="font-semibold">[Google Calendar embed placeholder]</p>
+        <p class="mt-2">Once the board shares a public Google Calendar, it can be embedded here so any board member can update dates without touching code:</p>
+        <ol class="prose-simple mt-3 list-decimal pl-6">
+          <li>In Google Calendar, open the calendar's <em>Settings and sharing</em> and make it public (&ldquo;Make available to public&rdquo;).</li>
+          <li>Under <em>Integrate calendar</em>, copy the <em>Embed code</em> and find the <code>src="..."</code> URL.</li>
+          <li>In <code>src/pages/calendar.astro</code>, set <code>GOOGLE_CALENDAR_EMBED_URL</code> to that URL (see the comment in the file). The placeholder disappears and the calendar appears here.</li>
+        </ol>
+      </div>
+      )}
+      {GOOGLE_CALENDAR_EMBED_URL && (
+        <iframe title="Hampton Chase HOA Google Calendar" src={GOOGLE_CALENDAR_EMBED_URL} class="mt-4 w-full h-[600px] rounded-lg border border-stone-line" loading="lazy"></iframe>
+      )}
+    </section>
+    <p>Questions about a date? <a href={SITE.mailto("Calendar Question")}>{SITE.email}</a></p>
+  </div>
+</Base>

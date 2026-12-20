@@ -1,0 +1,9 @@
+{
+  "title": "Architectural Review Request Form",
+  "category": "ARC Forms",
+  "description": "Submit before starting any exterior modification.",
+  "url": "/docs/guidelines/arc-request-form.txt",
+  "access": "public",
+  "placeholder": true,
+  "order": 1
+}

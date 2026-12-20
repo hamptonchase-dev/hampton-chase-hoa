@@ -1,0 +1,8 @@
+{
+  "title": "Annual Budget",
+  "category": "Financials",
+  "description": "Approved annual operating budget. Available to members on request.",
+  "access": "restricted",
+  "placeholder": true,
+  "order": 1
+}

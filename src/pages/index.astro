@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/site";
+import { formatDate, isActive, todayISO } from "../lib/dates";
+
+const today = todayISO();
+const active = (await getCollection("announcements"))
+  .filter((a) => isActive(a.data.expires, today))
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.localeCompare(a.data.date))
+  .slice(0, 5);
+const upcoming = (await getCollection("events"))
+  .filter((e) => e.data.date >= today)
+  .sort((a, b) => a.data.date.localeCompare(b.data.date))
+  .slice(0, 3);
+
+const quick = [
+  { href: "/documents", title: "Governing Documents", text: "CC&Rs, bylaws, rules, and ARC forms.", icon: "M6 3h9l4 4v14H6z M14 3v5h5" },
+  { href: "/board#management", title: "Management Portal", text: "Dues, payments, and account issues.", icon: "M3 10h18 M5 10v9 M19 10v9 M12 10v9 M2 20h20 M12 3l10 6H2z" },
+  { href: "/trash-recycling", title: "Trash & Recycling", text: "Pickup schedules and holiday changes.", icon: "M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13" },
+  { href: "/new-residents", title: "New Residents", text: "Welcome packet and key rules.", icon: "M3 12l9-8 9 8 M5 10v10h14V10" },
+];
+---
+<Base title="Hampton Chase HOA">
+  <section class="bg-forest-800 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <p class="font-semibold tracking-wide text-forest-100">{SITE.location}</p>
+      <h1 class="mt-2 text-4xl sm:text-5xl font-bold text-white">Welcome to Hampton Chase</h1>
+      <p class="mt-4 max-w-2xl text-lg text-forest-50">Your neighborhood hub for governing documents, announcements, meetings, and local information. Everything you need, without emailing the board.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/documents" class="btn !bg-cream !text-forest-900 !border-cream hover:!bg-white">Find a Document</a>
+        <a href="/new-residents" class="btn btn-outline !text-white !border-white hover:!bg-white/15">New to the neighborhood?</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4">
+    <section aria-labelledby="quick-h" class="-mt-6 relative">
+      <h2 id="quick-h" class="sr-only">Quick links</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {quick.map((q) => (
+          <li>
+            <a href={q.href} class="card flex h-full gap-3 no-underline hover:border-forest-600 hover:shadow-md">
+              <svg aria-hidden="true" class="shrink-0 text-forest-700" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d={q.icon} /></svg>
+              <span><span class="block font-bold text-forest-900">{q.title}</span><span class="block text-sm text-muted">{q.text}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-3">
+      <section aria-labelledby="news-h" class="lg:col-span-2">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="news-h" class="text-2xl font-bold">Latest Announcements</h2>
+          <a href="/announcements">All announcements &rarr;</a>
+        </div>
+        {active.length === 0 ? (
+          <p class="mt-4 text-muted">No active announcements right now.</p>
+        ) : (
+          <ul class="mt-4 space-y-3">
+            {active.map((a) => (
+              <li class="card">
+                <div class="flex flex-wrap items-center gap-2 text-sm">
+                  <span class="badge">{a.data.category}</span>
+                  {a.data.sample && <span class="badge badge-warn">Sample</span>}
+                  <time datetime={a.data.date} class="text-muted">{formatDate(a.data.date)}</time>
+                </div>
+                <h3 class="mt-1 text-lg font-bold"><a href={"/announcements#" + a.id}>{a.data.title}</a></h3>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="cal-h">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="cal-h" class="text-2xl font-bold">Coming Up</h2>
+          <a href="/calendar">Full calendar &rarr;</a>
+        </div>
+        {upcoming.length === 0 ? (
+          <p class="mt-4 text-muted">No upcoming dates posted.</p>
+        ) : (
+          <ul class="mt-4 space-y-3">
+            {upcoming.map((e) => (
+              <li class="card">
+                <p class="text-sm font-semibold text-clay"><time datetime={e.data.date}>{formatDate(e.data.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}</time>{e.data.time && " \u00b7 " + e.data.time}</p>
+                <p class="font-bold text-forest-900">{e.data.title}</p>
+                <p class="text-sm text-muted">{e.data.type}{e.data.placeholder && " \u00b7 placeholder date"}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+
+    <section aria-labelledby="local-h" class="mt-12 card !bg-sand">
+      <h2 id="local-h" class="text-xl font-bold">Local alerts &amp; weather</h2>
+      <ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:gap-8">
+        <li><a href={SITE.links.cobbEma} rel="noopener">Cobb County Emergency Management &amp; alerts</a></li>
+        <li><a href={SITE.links.nws} rel="noopener">National Weather Service forecast (Marietta, 30008)</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

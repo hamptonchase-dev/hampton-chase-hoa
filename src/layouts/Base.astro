@@ -1,0 +1,111 @@
+---
+import "../styles/global.css";
+import { NAV, SITE } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Hampton Chase HOA, Marietta, GA: documents, announcements, meetings, and neighborhood info." } = Astro.props;
+const pageTitle = title === SITE.name ? title : title + " | " + SITE.name;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+const communityActive = NAV.some((n) => "children" in n && n.children.some((c) => isCurrent(c.href)));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#245a40" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-forest-900 focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">Skip to main content</a>
+
+    <header class="bg-forest-800 text-white" data-pagefind-ignore>
+      <div class="mx-auto max-w-6xl px-4 flex items-center justify-between gap-4 py-3">
+        <a href="/" class="flex items-center gap-3 text-white no-underline hover:text-white">
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#faf6ec"/><path d="M5 17 16 7l11 10v9H5z" fill="#245a40"/><rect x="13" y="19" width="6" height="7" fill="#faf6ec"/></svg>
+          <span class="font-serif text-xl font-bold leading-tight">Hampton Chase HOA</span>
+        </a>
+        <button id="nav-toggle" type="button" class="md:hidden min-h-[44px] min-w-[44px] px-3 rounded border-2 border-white/70 font-semibold" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Toggle</span> Menu
+        </button>
+      </div>
+      <nav id="site-nav" aria-label="Main" class="hidden md:block border-t border-white/20 md:border-0 bg-forest-900 md:bg-forest-800">
+        <ul class="mx-auto max-w-6xl px-4 py-2 flex flex-col md:flex-row md:flex-wrap md:items-center gap-1 md:pb-3">
+          {NAV.map((item) =>
+            "children" in item ? (
+              <li class="relative">
+                <button type="button" class="community-toggle flex w-full md:w-auto items-center justify-between gap-2 min-h-[44px] px-3 rounded text-white font-medium hover:bg-white/15" aria-expanded="false" aria-controls="community-menu" aria-current={communityActive ? "true" : undefined}>
+                  {item.label}
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+                <ul id="community-menu" class="hidden md:absolute md:left-0 md:top-full md:z-40 md:min-w-56 md:rounded-lg md:bg-white md:shadow-lg md:py-2 pl-4 md:pl-0">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href} aria-current={isCurrent(c.href) ? "page" : undefined} class="block min-h-[44px] px-3 py-2.5 rounded text-white md:text-forest-900 no-underline hover:bg-white/15 md:hover:bg-forest-100 aria-[current=page]:font-bold aria-[current=page]:underline">{c.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class="block min-h-[44px] px-3 py-2.5 rounded text-white no-underline font-medium hover:bg-white/15 hover:text-white aria-[current=page]:font-bold aria-[current=page]:underline">{item.label}</a>
+              </li>
+            )
+          )}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="flex-1" data-pagefind-body>
+      <slot />
+    </main>
+
+    <footer class="bg-forest-900 text-forest-100 mt-16" data-pagefind-ignore>
+      <div class="mx-auto max-w-6xl px-4 py-8 grid gap-6 sm:grid-cols-2">
+        <div>
+          <p class="font-serif text-lg font-bold text-white">Hampton Chase HOA</p>
+          <p>{SITE.location}</p>
+          <p>Contact the board: <a class="text-white" href={SITE.mailto()}>{SITE.email}</a></p>
+          <p>Payments and account issues: <a class="text-white" href="/board#management">Management company</a></p>
+        </div>
+        <div class="text-sm">
+          <p>This site is maintained by volunteers. Information is provided for convenience; the official governing documents control. Contact the board with questions about specific situations.</p>
+          <p class="mt-2"><a class="text-white" href="/board">Board &amp; Contact</a> &middot; <a class="text-white" href="/documents">Documents</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById("nav-toggle");
+      const nav = document.getElementById("site-nav");
+      toggle?.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        nav?.classList.toggle("hidden", open);
+      });
+
+      const sub = document.querySelector<HTMLButtonElement>(".community-toggle");
+      const menu = document.getElementById("community-menu");
+      const setSub = (open: boolean) => {
+        sub?.setAttribute("aria-expanded", String(open));
+        menu?.classList.toggle("hidden", !open);
+      };
+      sub?.addEventListener("click", () => setSub(sub.getAttribute("aria-expanded") !== "true"));
+      document.addEventListener("click", (e) => {
+        if (window.matchMedia("(min-width: 768px)").matches && !(e.target as Element).closest?.("#community-menu, .community-toggle")) setSub(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setSub(false);
+          sub?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
