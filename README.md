@@ -86,7 +86,7 @@ Residents submit photos by email (hamptonchase@gmail.com, subject "Community Pho
 
 ### Board roster
 
-Edit the placeholders in `src/pages/board.astro` (names and term end dates). Do not list personal emails or phone numbers.
+Edit the placeholders in `src/pages/board.astro` (names and term end dates). Do not list personal emails.
 
 ## Structure
 
