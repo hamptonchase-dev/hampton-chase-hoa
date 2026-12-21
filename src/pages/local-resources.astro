@@ -6,7 +6,7 @@ import { SITE } from "../lib/site";
 
 const contractors = (await getCollection("contractors")).sort((a, b) => a.data.trade.localeCompare(b.data.trade));
 ---
-<Base title="Local Resources" description="Neighbor-recommended contractors, utilities, parks, and recycling information.">
+<Base title="Local Resources" description="Neighbor-recommended contractors, utilities, permits, parks, local libraries, and recycling information.">
   <PageHeader title="Local Resources" intro="Helpful contacts and places near Hampton Chase. Reviewed and updated quarterly." />
   <div class="mx-auto max-w-4xl px-4 mt-8 prose-simple">
     <section aria-labelledby="con-h">
@@ -59,6 +59,23 @@ const contractors = (await getCollection("contractors")).sort((a, b) => a.data.t
       </li>
       <li><a href="https://www.cobbcounty.gov/parks" rel="noopener">Cobb County Parks, Recreation &amp; Cultural Affairs</a></li>
       <li><a href="https://www.nps.gov/kemo" rel="noopener">Kennesaw Mountain National Battlefield Park</a></li>
+    </ul>
+
+    <h2>Local libraries</h2>
+    <p>Public libraries within about 5 miles of Hampton Chase, nearest first. Distances are approximate straight-line distances. Hours can change for holidays, so check the library's website before visiting.</p>
+    <ul>
+      <li>
+        <a href="https://www.cobbcounty.gov/library/library-locations/stratton-library" rel="noopener"><strong>Stratton Library</strong></a> (Cobb County Public Library) — about 0.4 miles away. 1100 Powder Springs Road, Marietta, GA 30064 · Phone: <a href="tel:+17705282522">770-528-2522</a>. Hours: Mon–Wed 10:00 AM – 8:00 PM, Thu–Fri 10:00 AM – 6:00 PM, Sat 10:00 AM – 5:00 PM.
+      </li>
+      <li>
+        <a href="https://www.cobbcounty.gov/library/library-locations/sibley-library" rel="noopener"><strong>Sibley Library</strong></a> (Cobb County Public Library) — about 1.7 miles away. 1539 South Cobb Drive, Marietta, GA 30060 · Phone: <a href="tel:+17705282520">770-528-2520</a>. Hours: Mon–Wed 10:00 AM – 7:00 PM, Thu–Fri 1:00 PM – 6:00 PM, Sat 10:00 AM – 5:00 PM.
+      </li>
+      <li>
+        <a href="https://www.cobbcounty.gov/library/library-locations/switzer-library" rel="noopener"><strong>Charles D. Switzer Public Library (Switzer Library)</strong></a> (Cobb County Public Library) — about 3.0 miles away. 266 Roswell Street, Marietta, GA 30060 · Phone: <a href="tel:+17705282320">770-528-2320</a>. Hours: Mon–Wed 10:00 AM – 8:00 PM, Thu–Fri 10:00 AM – 6:00 PM, Sat 10:00 AM – 5:00 PM, Sun 1:00 PM – 5:00 PM. Cobb County's main library, just off Marietta Square; it also houses the Georgia Room (local history and genealogy), makerspaces, and the Windy Hill Library.
+      </li>
+      <li>
+        <a href="https://www.smyrnaga.gov/your-city/downtown/library" rel="noopener"><strong>Smyrna Public Library</strong></a> (City of Smyrna) — about 4.1 miles away. 100 Village Green Circle, Smyrna, GA 30080 · Phone: <a href="tel:+17704312860">770-431-2860</a>. Hours: Mon–Thu 10:00 AM – 8:00 PM, Fri–Sat 10:00 AM – 5:00 PM, Sun 1:00 PM – 5:00 PM. A city-run library separate from the Cobb County system; free library cards are available to Smyrna residents, property owners, and licensed Smyrna businesses.
+      </li>
     </ul>
 
     <h2>Recycling rules</h2>
