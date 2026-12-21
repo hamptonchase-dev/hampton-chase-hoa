@@ -1,9 +1,9 @@
 {
   "title": "Architectural Guidelines",
   "category": "Rules & Architectural Guidelines",
-  "description": "Standards for exterior changes, fences, paint, and landscaping.",
-  "url": "/docs/guidelines/architectural-guidelines.txt",
+  "description": "Page under development. Standards for exterior changes, fences, paint, and landscaping.",
+  "url": "/architectural-guidelines",
   "access": "public",
-  "placeholder": true,
+  "placeholder": false,
   "order": 2
 }
