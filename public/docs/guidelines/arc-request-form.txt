@@ -1,5 +1,0 @@
-[Placeholder - replace with official HOA PDF]
-
-Architectural Review Request Form
-
-This is a stand-in file so the link works. Replace it with the official document, keep the same name or update the matching entry in src/content/documents/.

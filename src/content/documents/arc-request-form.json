@@ -1,9 +1,9 @@
 {
   "title": "Architectural Review Request Form",
   "category": "ARC Forms",
-  "description": "Submit before starting any exterior modification.",
-  "url": "/docs/guidelines/arc-request-form.txt",
+  "description": "Required before starting any exterior modification. Print or type the form, then email it with your plat/survey, plans, material and color samples, and photos to hamptonchase@gmail.com. No work may begin until written approval is received.",
+  "url": "/docs/guidelines/hampton-chase-arc-request-form.pdf",
   "access": "public",
-  "placeholder": true,
+  "placeholder": false,
   "order": 1
 }
