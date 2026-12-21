@@ -18,7 +18,10 @@ const contractors = (await getCollection("contractors")).sort((a, b) => a.data.t
             <p class="font-bold text-forest-900 text-lg">{c.data.name}</p>
             <p><span class="badge">{c.data.trade}</span>{c.data.placeholder && <span class="badge badge-warn ml-2">Placeholder</span>}</p>
             <p class="mt-2">{c.data.note}</p>
-            {c.data.contact && <p class="text-sm text-muted">{c.data.contact}</p>}
+            {c.data.contact && <p class="text-sm text-muted"><strong>Phone:</strong> {c.data.contact}</p>}
+            {c.data.website && <p class="text-sm text-muted"><strong>Website:</strong> <a href={c.data.website} rel="noopener">{c.data.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></p>}
+            {c.data.address && <p class="text-sm text-muted"><strong>Address:</strong> {c.data.address}</p>}
+            {c.data.hours && <p class="text-sm text-muted"><strong>Hours:</strong> {c.data.hours}</p>}
           </li>
         ))}
       </ul>
