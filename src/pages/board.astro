@@ -3,12 +3,11 @@ import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { SITE } from "../lib/site";
 
-// Positions and names are placeholders until the board supplies real details.
 const roster = [
-  { position: "President", name: "[President Name]" },
-  { position: "Vice President", name: "[Vice President Name]" },
-  { position: "Treasurer", name: "[Treasurer Name]" },
-  { position: "Secretary", name: "[Secretary Name]" },
+  { position: "President", name: "John Garrett" },
+  { position: "Vice President", name: "Jeremiah Towe" },
+  { position: "Treasurer", name: "Paula Daniels" },
+  { position: "Secretary", name: "David Rhoades" },
 ];
 ---
 <Base title="Board & Contact" description="Hampton Chase HOA board roster and contact information.">
@@ -16,7 +15,6 @@ const roster = [
   <div class="mx-auto max-w-4xl px-4 mt-8 space-y-10">
     <section aria-labelledby="roster-h">
       <h2 id="roster-h" class="text-2xl font-bold">Board of Directors</h2>
-      <p class="placeholder-note mt-3">Names are placeholders until the board confirms them.</p>
       <div class="mt-4 overflow-x-auto card !p-0">
         <table class="w-full text-left">
           <caption class="sr-only">Board roster: position and name</caption>
