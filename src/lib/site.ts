@@ -6,9 +6,9 @@ export const SITE = {
     return "mailto:hamptonchase@gmail.com" + (subject ? "?subject=" + encodeURIComponent(subject) : "");
   },
   links: {
-    cobbEma: "https://www.cobbcounty.org/public-safety/ema",
+    cobbEma: "https://www.cobbcounty.gov/emergency-management",
     nws: "https://forecast.weather.gov/zipcity.php?inputstring=30008",
-    cobbGarbage: "https://www.cobbcounty.org/swb/garbage-collection",
+    cobbGarbage: "https://www.cobbcounty.gov/swb/garbage-collection",
     mariettaSanitation: "https://www.mariettaga.gov/206/Sanitation",
   },
 };
