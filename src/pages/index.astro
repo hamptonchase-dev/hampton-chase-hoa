@@ -22,13 +22,28 @@ const quick = [
 ---
 <Base title="Hampton Chase HOA">
   <section class="bg-forest-800 text-white">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-      <p class="font-semibold tracking-wide text-forest-100">{SITE.location}</p>
-      <h1 class="mt-2 text-4xl sm:text-5xl font-bold text-white">Welcome to Hampton Chase</h1>
-      <p class="mt-4 max-w-2xl text-lg text-forest-50">Your neighborhood hub for governing documents, announcements, meetings, and local information. Everything you need, without emailing the board.</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/documents" class="btn !bg-cream !text-forest-900 !border-cream hover:!bg-white">Find a Document</a>
-        <a href="/new-residents" class="btn btn-outline !text-white !border-white hover:!bg-white/15">New to the neighborhood?</a>
+    <div class="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:pt-14 sm:pb-16">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-semibold tracking-wide text-forest-100">{SITE.location}</p>
+          <h1 class="mt-2 text-4xl sm:text-5xl font-bold text-white">Welcome to Hampton Chase</h1>
+          <p class="mt-4 max-w-2xl text-lg text-forest-50">Your neighborhood hub for governing documents, announcements, meetings, and local information. Everything you need, without emailing the board.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/documents" class="btn !bg-cream !text-forest-900 !border-cream hover:!bg-white">Find a Document</a>
+            <a href="/new-residents" class="btn btn-outline !text-white !border-white hover:!bg-white/15">New to the neighborhood?</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-xl bg-white p-2 shadow-lg">
+            <img
+              src="/images/hampton-chase-sign.png"
+              alt="Hampton Chase brick neighborhood entrance sign"
+              width="804"
+              height="303"
+              class="h-auto w-full rounded-lg"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>
