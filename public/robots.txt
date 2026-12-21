@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hamptonchase.net/sitemap-index.xml
