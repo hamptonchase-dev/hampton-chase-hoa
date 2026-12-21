@@ -9,7 +9,7 @@ export const SITE = {
     cobbEma: "https://www.cobbcounty.gov/emergency-management",
     nws: "https://forecast.weather.gov/zipcity.php?inputstring=30008",
     cobbGarbage: "https://www.cobbcounty.gov/swb/garbage-collection",
-    mariettaSanitation: "https://www.mariettaga.gov/206/Sanitation",
+    mariettaSanitation: "https://www.mariettaga.gov/1444/Recycling",
   },
 };
 
