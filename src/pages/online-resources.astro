@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE } from "../lib/site";
+---
+<Base title="Online Resources" description="Helpful websites for Hampton Chase residents in Marietta, GA.">
+  <PageHeader title="Online Resources" intro="Useful local and city websites for Hampton Chase residents." />
+  <div class="mx-auto max-w-4xl px-4 mt-8 prose-simple">
+    <ul class="!list-none !pl-0 grid gap-4 sm:grid-cols-2">
+      <li class="card !mb-0">
+        <p class="font-bold text-forest-900 text-lg !mt-0">
+          <a href="https://www.mariettaga.gov/" rel="noopener">City of Marietta Official Website</a>
+        </p>
+        <p class="text-sm text-muted !mt-1">mariettaga.gov</p>
+        <p class="mt-2 !mb-0">Official City of Marietta government website for city services, permits and inspections, Marietta Water, sanitation and recycling, parks, code enforcement, and city announcements.</p>
+      </li>
+      <li class="card !mb-0">
+        <p class="font-bold text-forest-900 text-lg !mt-0">
+          <a href="https://www.marietta.com/" rel="noopener">Marietta.com</a>
+        </p>
+        <p class="text-sm text-muted !mt-1">marietta.com</p>
+        <p class="mt-2 !mb-0">Local community guide to Marietta, including Marietta Square, upcoming events, restaurants, shopping, and neighborhood attractions.</p>
+      </li>
+    </ul>
+
+    <section class="card mt-10 !bg-sand">
+      <h2 class="text-xl font-bold !mt-0">Suggest an online resource</h2>
+      <p class="mt-1">Know a helpful local website that neighbors would find useful? Email the board and we can add it to this page.</p>
+      <p class="mt-3 !mb-0"><a class="btn" href={SITE.mailto("Online Resource Suggestion")}>Suggest a Website</a></p>
+    </section>
+  </div>
+</Base>

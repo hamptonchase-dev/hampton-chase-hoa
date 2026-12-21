@@ -23,6 +23,7 @@ export const NAV = [
     children: [
       { href: "/new-residents", label: "New Residents" },
       { href: "/local-resources", label: "Local Resources" },
+      { href: "/online-resources", label: "Online Resources" },
       { href: "/gallery", label: "Photo Gallery" },
     ],
   },
