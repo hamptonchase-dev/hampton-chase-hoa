@@ -3,9 +3,10 @@ import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { SITE } from "../lib/site";
 ---
-<Base title="Online Resources" description="Helpful websites for Hampton Chase residents in Marietta, GA.">
-  <PageHeader title="Online Resources" intro="Useful local and city websites for Hampton Chase residents." />
+<Base title="Online Resources" description="Directory of helpful city, county, utility, park, library, and community websites for Hampton Chase residents in Marietta, GA.">
+  <PageHeader title="Online Resources" intro="A one-stop directory of useful Marietta, Cobb County, utility, park, library, and local websites." />
   <div class="mx-auto max-w-4xl px-4 mt-8 prose-simple">
+    <h2 class="!mt-0">City &amp; Local Community</h2>
     <ul class="!list-none !pl-0 grid gap-4 sm:grid-cols-2">
       <li class="card !mb-0">
         <p class="font-bold text-forest-900 text-lg !mt-0">
@@ -21,6 +22,47 @@ import { SITE } from "../lib/site";
         <p class="text-sm text-muted !mt-1">marietta.com</p>
         <p class="mt-2 !mb-0">Local community guide to Marietta, including Marietta Square, upcoming events, restaurants, shopping, and neighborhood attractions.</p>
       </li>
+    </ul>
+
+    <h2>Permits, Sanitation &amp; City / County Services</h2>
+    <ul>
+      <li><a href="https://www.mariettaga.gov/400/Permits" rel="noopener"><strong>City of Marietta Permits &amp; Inspections</strong></a> — Building permit requirements and contact information for properties inside Marietta city limits.</li>
+      <li><a href="https://www.sagesgov.com/marietta-ga" rel="noopener"><strong>SagesGov Online Permitting Portal (Marietta, GA)</strong></a> — Apply for permits, upload plans, and schedule City of Marietta inspections online.</li>
+      <li><a href={SITE.links.mariettaSanitation} rel="noopener"><strong>City of Marietta Sanitation &amp; Recycling</strong></a> — Recycling guidelines and sanitation resources from the City of Marietta.</li>
+      <li><a href={SITE.links.cobbGarbage} rel="noopener"><strong>Cobb County Garbage Collection</strong></a> — Cobb County solid waste and garbage collection information.</li>
+    </ul>
+
+    <h2>Utilities</h2>
+    <ul>
+      <li><a href="https://www.cobbemc.com" rel="noopener"><strong>Cobb EMC</strong></a> — Electric service provider.</li>
+      <li><a href="https://www.gassouth.com" rel="noopener"><strong>Gas South</strong></a> — Natural gas provider.</li>
+      <li><a href="https://www.mariettaga.gov/502/Water" rel="noopener"><strong>Marietta Water (City of Marietta)</strong></a> — Water and sewer service for City of Marietta residents.</li>
+    </ul>
+
+    <h2>Parks &amp; Recreation</h2>
+    <ul>
+      <li><a href="https://www.mariettaga.gov/Facilities/Facility/Details/Steve-Virginia-Tumlin-Park-at-Hickory-Hi-25" rel="noopener"><strong>Steve &amp; Virginia Tumlin Park at Hickory Hills (Tumlin Park)</strong></a> — City of Marietta park on Chestnut Hill Road with walking track, playground, lighted tennis/pickleball courts, and pavilions.</li>
+      <li><a href="https://www.cobbcounty.gov/milford-recreation-center" rel="noopener"><strong>Milford Recreation Center</strong></a> — Cobb County PARKS indoor recreation center on Smyrna Powder Springs Road.</li>
+      <li><a href="https://www.cobbcounty.gov/parks" rel="noopener"><strong>Cobb County Parks, Recreation &amp; Cultural Affairs</strong></a> — County parks directory, facilities, and recreation programs.</li>
+      <li><a href="https://www.nps.gov/kemo" rel="noopener"><strong>Kennesaw Mountain National Battlefield Park</strong></a> — National Park Service trails, visitor center, and historic park.</li>
+    </ul>
+
+    <h2>Public Libraries</h2>
+    <ul>
+      <li><a href="https://www.cobbcounty.gov/library/library-locations/stratton-library" rel="noopener"><strong>Stratton Library</strong></a> — Cobb County Public Library branch on Powder Springs Road (~0.4 miles away).</li>
+      <li><a href="https://www.cobbcounty.gov/library/library-locations/sibley-library" rel="noopener"><strong>Sibley Library</strong></a> — Cobb County Public Library branch on South Cobb Drive (~1.7 miles away).</li>
+      <li><a href="https://www.cobbcounty.gov/library/library-locations/switzer-library" rel="noopener"><strong>Charles D. Switzer Public Library</strong></a> — Cobb County's main library just off Marietta Square (~3.0 miles away).</li>
+    </ul>
+
+    <h2>Emergency &amp; Weather</h2>
+    <ul>
+      <li><a href={SITE.links.cobbEma} rel="noopener"><strong>Cobb County Emergency Management</strong></a> — Local emergency alerts, preparedness, and county updates.</li>
+      <li><a href={SITE.links.nws} rel="noopener"><strong>National Weather Service Forecast (30008)</strong></a> — Local NWS forecast, radar, and weather advisories for Marietta 30008.</li>
+    </ul>
+
+    <h2>Neighbor-Recommended Contractors</h2>
+    <ul>
+      <li><a href="https://www.allmajestic.com/" rel="noopener"><strong>Majestic Plumbing, Electric &amp; HVAC</strong></a> — Full-service residential plumbing, electrical, and HVAC. See <a href="/local-resources">Local Resources</a> for all neighbor-recommended contractors and phone numbers.</li>
     </ul>
 
     <section class="card mt-10 !bg-sand">
