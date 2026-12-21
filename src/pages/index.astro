@@ -64,8 +64,6 @@ const quick = [
       </ul>
     </section>
 
-    <WeatherWidget />
-
     <div class="mt-12 grid gap-10 lg:grid-cols-3">
       <section aria-labelledby="news-h" class="lg:col-span-2">
         <div class="flex items-baseline justify-between gap-4">
@@ -113,6 +111,7 @@ const quick = [
 
     <section aria-labelledby="local-h" class="mt-12 card !bg-sand">
       <h2 id="local-h" class="text-xl font-bold">Local alerts &amp; weather</h2>
+      <WeatherWidget />
       <ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:gap-8">
         <li><a href={SITE.links.cobbEma} rel="noopener">Cobb County Emergency Management &amp; alerts</a></li>
         <li><a href={SITE.links.nws} rel="noopener">National Weather Service forecast (Marietta, 30008)</a></li>

@@ -1,14 +1,14 @@
 ---
 // Live weather for Marietta, GA 30008 (Hampton Chase area).
-// Data is fetched in the visitor's browser from Open-Meteo and the National
-// Weather Service. Both are free, need no API key, and allow cross-origin use.
+// The browser loads /api/weather (same-origin Cloudflare Worker, see worker.js) and
+// only falls back to calling Open-Meteo and the NWS directly if that fails.
 const LAT = "33.9112";
 const LON = "-84.5649";
 const NWS_URL = "https://forecast.weather.gov/MapClick.php?lat=" + LAT + "&lon=" + LON;
 ---
-<section aria-labelledby="weather-h" class="mt-10 card" data-pagefind-ignore data-weather data-lat={LAT} data-lon={LON}>
+<div aria-labelledby="weather-h" role="group" class="mt-4 rounded-lg border border-stone-line bg-white p-5" data-pagefind-ignore data-weather data-lat={LAT} data-lon={LON}>
   <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-    <h2 id="weather-h" class="text-2xl font-bold">Marietta Weather</h2>
+    <h3 id="weather-h" class="text-lg font-bold">Marietta weather</h3>
     <p class="text-sm text-muted">Marietta, GA 30008 &middot; updates automatically</p>
   </div>
 
@@ -18,11 +18,14 @@ const NWS_URL = "https://forecast.weather.gov/MapClick.php?lat=" + LAT + "&lon="
     <p class="mt-1 text-sm"><a href={NWS_URL} rel="noopener" class="!text-[#4a2a0c]">Details on the NWS forecast page</a></p>
   </div>
 
-  <p data-wx-loading hidden class="mt-4 text-muted">Loading current conditions&hellip;</p>
+  <p data-wx-loading class="mt-4 text-muted">Loading current Marietta weather&hellip;</p>
 
-  <div data-wx-error class="mt-4">
+  <div data-wx-error hidden class="mt-4">
     <p>Live weather is unavailable right now. You can check the <a href={NWS_URL} rel="noopener">National Weather Service forecast for Marietta</a> instead.</p>
   </div>
+  <noscript>
+    <p class="mt-4">Live weather needs JavaScript. Check the <a href={NWS_URL} rel="noopener">National Weather Service forecast for Marietta</a>.</p>
+  </noscript>
 
   <div data-wx-content hidden class="mt-4 grid gap-6 md:grid-cols-12 md:items-center">
     <div class="flex items-center gap-4 md:col-span-5">
@@ -56,45 +59,43 @@ const NWS_URL = "https://forecast.weather.gov/MapClick.php?lat=" + LAT + "&lon="
       <p data-d-pop class="text-xs text-muted"></p>
     </li>
   </template>
-</section>
+</div>
 
-
-<script>
-  const root = document.querySelector<HTMLElement>("[data-weather]");
-  if (root) {
-    const lat = root.dataset.lat!;
-    const lon = root.dataset.lon!;
-    const FORECAST_URL =
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-weather]");
+    if (!root) return;
+    var lat = root.getAttribute("data-lat");
+    var lon = root.getAttribute("data-lon");
+    var LOCAL_URL = "/api/weather";
+    var FORECAST_URL =
       "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
       "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day" +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=4";
-    const ALERTS_URL = "https://api.weather.gov/alerts/active?point=" + lat + "," + lon;
-    const NWS_URL = "https://forecast.weather.gov/MapClick.php?lat=" + lat + "&lon=" + lon;
-    const REFRESH_MS = 15 * 60 * 1000;
+    var ALERTS_URL = "https://api.weather.gov/alerts/active?point=" + lat + "," + lon;
+    var NWS_URL = "https://forecast.weather.gov/MapClick.php?lat=" + lat + "&lon=" + lon;
+    var REFRESH_MS = 15 * 60 * 1000;
 
-    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
-    const loading = $("[data-wx-loading]");
-    // Default (also the no-JavaScript view) is the fallback message; JS swaps in the loading state.
-    $("[data-wx-error]").hidden = true;
-    loading.hidden = false;
-    const errorBox = $("[data-wx-error]");
-    const content = $("[data-wx-content]");
-    const updated = $("[data-wx-updated]");
-    const alertsBox = $("[data-wx-alerts]");
-    const alertsList = $("[data-wx-alerts-list]");
-    const tpl = $<HTMLTemplateElement>("[data-wx-day-tpl]");
+    function $(sel) { return root.querySelector(sel); }
+    var loading = $("[data-wx-loading]");
+    var errorBox = $("[data-wx-error]");
+    var content = $("[data-wx-content]");
+    var updated = $("[data-wx-updated]");
+    var alertsBox = $("[data-wx-alerts]");
+    var alertsList = $("[data-wx-alerts-list]");
+    var tpl = $("[data-wx-day-tpl]");
 
-    // Simple inline SVG icons (stroke style matches the site's quick-link icons).
-    const S = (inner: string) =>
-      '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + inner + "</svg>";
-    const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-    const MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
-    const CLOUD = '<path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 8.5 4.75 4.75 0 0 0 7 18z"/>';
-    const SMALL_SUN = '<circle cx="7" cy="7" r="2.5"/><path d="M7 2v1M2 7h1M3.5 3.5l.7.7M10.5 3.5l-.7.7"/>';
-    const SMALL_MOON = '<path d="M9 8.5A4 4 0 0 1 4 4a4 4 0 1 0 5 4.5z"/>';
-    const P_CLOUD = '<path d="M8 19h9a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 8 10.5 4.25 4.25 0 0 0 8 19z"/>';
-    const ICONS: Record<string, string> = {
+    function S(inner) {
+      return '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + inner + "</svg>";
+    }
+    var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    var MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+    var CLOUD = '<path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 8.5 4.75 4.75 0 0 0 7 18z"/>';
+    var SMALL_SUN = '<circle cx="7" cy="7" r="2.5"/><path d="M7 2v1M2 7h1M3.5 3.5l.7.7M10.5 3.5l-.7.7"/>';
+    var SMALL_MOON = '<path d="M9 8.5A4 4 0 0 1 4 4a4 4 0 1 0 5 4.5z"/>';
+    var P_CLOUD = '<path d="M8 19h9a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 8 10.5 4.25 4.25 0 0 0 8 19z"/>';
+    var ICONS = {
       sun: S(SUN),
       moon: S(MOON),
       "partly-day": S(SMALL_SUN + P_CLOUD),
@@ -104,168 +105,147 @@ const NWS_URL = "https://forecast.weather.gov/MapClick.php?lat=" + LAT + "&lon="
       drizzle: S(P_CLOUD + '<path d="M9 21.5v1M13 21.5v1M17 21.5v1"/>'),
       rain: S(P_CLOUD + '<path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2"/>'),
       snow: S(P_CLOUD + '<path d="M9 22h.01M13 22h.01M17 22h.01M11 23.5h.01M15 23.5h.01" stroke-width="2.4"/>'),
-      storm: S(P_CLOUD + '<path d="m13 20-3 3h3l-2 1.5"/>'),
+      storm: S(P_CLOUD + '<path d="m13 20-3 3h3l-2 1.5"/>')
     };
 
-    type Wmo = { label: string; icon: string };
-    function wmo(code: number, day = true): Wmo {
-      const dn = day ? "day" : "night";
-      switch (code) {
-        case 0: return { label: "Clear sky", icon: day ? "sun" : "moon" };
-        case 1: return { label: "Mainly clear", icon: day ? "sun" : "moon" };
-        case 2: return { label: "Partly cloudy", icon: "partly-" + dn };
-        case 3: return { label: "Overcast", icon: "cloud" };
-        case 45: return { label: "Fog", icon: "fog" };
-        case 48: return { label: "Freezing fog", icon: "fog" };
-        case 51: return { label: "Light drizzle", icon: "drizzle" };
-        case 53: return { label: "Drizzle", icon: "drizzle" };
-        case 55: return { label: "Heavy drizzle", icon: "drizzle" };
-        case 56: return { label: "Light freezing drizzle", icon: "drizzle" };
-        case 57: return { label: "Freezing drizzle", icon: "drizzle" };
-        case 61: return { label: "Light rain", icon: "rain" };
-        case 63: return { label: "Rain", icon: "rain" };
-        case 65: return { label: "Heavy rain", icon: "rain" };
-        case 66: return { label: "Light freezing rain", icon: "rain" };
-        case 67: return { label: "Freezing rain", icon: "rain" };
-        case 71: return { label: "Light snow", icon: "snow" };
-        case 73: return { label: "Snow", icon: "snow" };
-        case 75: return { label: "Heavy snow", icon: "snow" };
-        case 77: return { label: "Snow grains", icon: "snow" };
-        case 80: return { label: "Light rain showers", icon: "rain" };
-        case 81: return { label: "Rain showers", icon: "rain" };
-        case 82: return { label: "Heavy rain showers", icon: "rain" };
-        case 85: return { label: "Light snow showers", icon: "snow" };
-        case 86: return { label: "Heavy snow showers", icon: "snow" };
-        case 95: return { label: "Thunderstorm", icon: "storm" };
-        case 96: return { label: "Thunderstorm with hail", icon: "storm" };
-        case 99: return { label: "Thunderstorm with heavy hail", icon: "storm" };
-        default: return { label: "Conditions unavailable", icon: "cloud" };
-      }
-    }
-
-    const deg = (n: number) => Math.round(n) + "\u00b0";
-    const weekday = (iso: string) => {
-      const [y, m, d] = iso.split("-").map(Number);
-      return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+    var WMO = {
+      0: ["Clear sky", "sun"], 1: ["Mainly clear", "sun"], 3: ["Overcast", "cloud"],
+      45: ["Fog", "fog"], 48: ["Freezing fog", "fog"],
+      51: ["Light drizzle", "drizzle"], 53: ["Drizzle", "drizzle"], 55: ["Heavy drizzle", "drizzle"],
+      56: ["Light freezing drizzle", "drizzle"], 57: ["Freezing drizzle", "drizzle"],
+      61: ["Light rain", "rain"], 63: ["Rain", "rain"], 65: ["Heavy rain", "rain"],
+      66: ["Light freezing rain", "rain"], 67: ["Freezing rain", "rain"],
+      71: ["Light snow", "snow"], 73: ["Snow", "snow"], 75: ["Heavy snow", "snow"], 77: ["Snow grains", "snow"],
+      80: ["Light rain showers", "rain"], 81: ["Rain showers", "rain"], 82: ["Heavy rain showers", "rain"],
+      85: ["Light snow showers", "snow"], 86: ["Heavy snow showers", "snow"],
+      95: ["Thunderstorm", "storm"], 96: ["Thunderstorm with hail", "storm"], 99: ["Thunderstorm with heavy hail", "storm"]
     };
-
-    async function getJSON(url: string, headers?: Record<string, string>) {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 12000);
-      try {
-        const res = await fetch(url, { signal: ctrl.signal, headers });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return await res.json();
-      } finally {
-        clearTimeout(t);
-      }
+    function wmo(code, day) {
+      if (code === 0 || code === 1) return { label: WMO[code][0], icon: day ? "sun" : "moon" };
+      if (code === 2) return { label: "Partly cloudy", icon: day ? "partly-day" : "partly-night" };
+      var e = WMO[code];
+      return e ? { label: e[0], icon: e[1] } : { label: "Conditions unavailable", icon: "cloud" };
     }
 
-    function renderForecast(data: any) {
-      const c = data.current;
-      const d = data.daily;
-      const isDay = c.is_day !== 0;
-      const now = wmo(Number(c.weather_code), isDay);
+    function deg(n) { return Math.round(n) + "\u00b0"; }
+    function weekday(iso) {
+      var p = iso.split("-").map(Number);
+      return new Date(Date.UTC(p[0], p[1] - 1, p[2], 12)).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+    }
 
-      $("[data-wx-icon]").innerHTML = ICONS[now.icon] ?? ICONS.cloud;
+    function getJSON(url, headers) {
+      var ctrl = new AbortController();
+      var t = setTimeout(function () { ctrl.abort(); }, 12000);
+      return fetch(url, { signal: ctrl.signal, headers: headers, credentials: "omit" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; });
+    }
+
+    function renderForecast(data) {
+      var c = data.current;
+      var d = data.daily;
+      var now = wmo(Number(c.weather_code), c.is_day !== 0);
+
+      $("[data-wx-icon]").innerHTML = ICONS[now.icon] || ICONS.cloud;
       $("[data-wx-temp]").textContent = deg(c.temperature_2m);
       $("[data-wx-desc]").textContent = now.label;
-      const meta = ["Feels like " + deg(c.apparent_temperature)];
+      var meta = ["Feels like " + deg(c.apparent_temperature)];
       if (typeof c.wind_speed_10m === "number") meta.push("Wind " + Math.round(c.wind_speed_10m) + " mph");
       $("[data-wx-meta]").textContent = meta.join(" \u00b7 ");
 
-      const list = $("[data-wx-days]");
+      var list = $("[data-wx-days]");
       list.replaceChildren();
-      const count = Math.min(4, d.time.length);
-      for (let i = 0; i < count; i++) {
-        const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
-        const w = wmo(Number(d.weather_code[i]), true);
-        li.querySelector("[data-d-name]")!.textContent = i === 0 ? "Today" : weekday(d.time[i]);
-        li.querySelector("[data-d-icon]")!.innerHTML = (ICONS[w.icon] ?? ICONS.cloud).replace('width="56" height="56"', 'width="32" height="32"');
-        li.querySelector("[data-d-desc]")!.textContent = w.label;
-        li.querySelector("[data-d-hi]")!.textContent = deg(d.temperature_2m_max[i]);
-        li.querySelector("[data-d-lo]")!.textContent = deg(d.temperature_2m_min[i]);
-        const pop = d.precipitation_probability_max?.[i];
-        const popEl = li.querySelector("[data-d-pop]")!;
+      var count = Math.min(4, d.time.length);
+      for (var i = 0; i < count; i++) {
+        var li = tpl.content.firstElementChild.cloneNode(true);
+        var w = wmo(Number(d.weather_code[i]), true);
+        li.querySelector("[data-d-name]").textContent = i === 0 ? "Today" : weekday(d.time[i]);
+        li.querySelector("[data-d-icon]").innerHTML = (ICONS[w.icon] || ICONS.cloud).replace('width="56" height="56"', 'width="32" height="32"');
+        li.querySelector("[data-d-desc]").textContent = w.label;
+        li.querySelector("[data-d-hi]").textContent = deg(d.temperature_2m_max[i]);
+        li.querySelector("[data-d-lo]").textContent = deg(d.temperature_2m_min[i]);
+        var pop = d.precipitation_probability_max && d.precipitation_probability_max[i];
+        var popEl = li.querySelector("[data-d-pop]");
         if (typeof pop === "number") popEl.textContent = pop + "% precip.";
         else popEl.remove();
         list.appendChild(li);
       }
     }
 
-    function renderAlerts(data: any) {
-      const feats: any[] = Array.isArray(data?.features) ? data.features : [];
-      const items = feats
-        .map((f) => f?.properties)
-        .filter((p) => p && (p.headline || p.event))
-        .sort((a, b) => sevRank(a.severity) - sevRank(b.severity));
+    function sevRank(s) {
+      var r = { Extreme: 0, Severe: 1, Moderate: 2, Minor: 3 }[s];
+      return r === undefined ? 4 : r;
+    }
+    function renderAlerts(data) {
+      var feats = data && Array.isArray(data.features) ? data.features : [];
+      var items = feats
+        .map(function (f) { return f && f.properties; })
+        .filter(function (p) { return p && (p.headline || p.event); })
+        .sort(function (a, b) { return sevRank(a.severity) - sevRank(b.severity); });
       alertsList.replaceChildren();
-      if (items.length === 0) {
-        alertsBox.hidden = true;
-        return;
-      }
-      const seen = new Set<string>();
-      for (const p of items) {
-        const text: string = p.headline || p.event;
-        if (seen.has(text)) continue;
-        seen.add(text);
-        const li = document.createElement("li");
-        const a = document.createElement("a");
+      if (items.length === 0) { alertsBox.hidden = true; return; }
+      var seen = {};
+      items.forEach(function (p) {
+        var text = p.headline || p.event;
+        if (seen[text]) return;
+        seen[text] = true;
+        var li = document.createElement("li");
+        var a = document.createElement("a");
         a.href = NWS_URL;
         a.rel = "noopener";
         a.className = "!text-[#4a2a0c] font-semibold";
         a.textContent = text;
         li.appendChild(a);
         alertsList.appendChild(li);
-      }
+      });
       $("[data-wx-alerts-plural]").textContent = alertsList.children.length > 1 ? "s" : "";
       alertsBox.hidden = false;
     }
-    function sevRank(s?: string) {
-      return ({ Extreme: 0, Severe: 1, Moderate: 2, Minor: 3 } as Record<string, number>)[s ?? ""] ?? 4;
+
+    // Same-origin first; direct third-party calls only if that fails.
+    function load() {
+      return getJSON(LOCAL_URL).then(function (j) {
+        if (!j || !j.forecast || !j.forecast.current || !j.forecast.daily) throw new Error("bad payload");
+        return { forecast: j.forecast, alerts: j.alerts };
+      }).catch(function () {
+        return Promise.all([
+          getJSON(FORECAST_URL),
+          getJSON(ALERTS_URL, { Accept: "application/geo+json" }).catch(function () { return null; })
+        ]).then(function (r) { return { forecast: r[0], alerts: r[1] }; });
+      });
     }
 
-    let loadedOnce = false;
-    async function refresh() {
-      const [fc, al] = await Promise.allSettled([
-        getJSON(FORECAST_URL),
-        getJSON(ALERTS_URL, { Accept: "application/geo+json" }),
-      ]);
-
-      if (al.status === "fulfilled") renderAlerts(al.value);
-      else if (!loadedOnce) alertsBox.hidden = true;
-
-      if (fc.status === "fulfilled" && fc.value?.current && fc.value?.daily?.time) {
-        try {
-          renderForecast(fc.value);
-          loadedOnce = true;
-          loading.hidden = true;
-          errorBox.hidden = true;
-          content.hidden = false;
-          const time = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
-          updated.textContent = "Updated at " + time + " ET";
-          updated.hidden = false;
-          return;
-        } catch {
-          /* fall through to error handling */
-        }
-      }
-      // Keep showing the last good data if a refresh fails.
-      if (!loadedOnce) {
+    var loadedOnce = false;
+    function refresh() {
+      return load().then(function (r) {
+        if (!r.forecast || !r.forecast.current || !r.forecast.daily || !r.forecast.daily.time) throw new Error("bad forecast");
+        renderForecast(r.forecast);
+        if (r.alerts) renderAlerts(r.alerts);
+        loadedOnce = true;
         loading.hidden = true;
-        content.hidden = true;
-        errorBox.hidden = false;
-        updated.hidden = true;
-      }
+        errorBox.hidden = true;
+        content.hidden = false;
+        var time = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+        updated.textContent = "Updated at " + time + " ET";
+        updated.hidden = false;
+      }).catch(function () {
+        // Keep showing the last good data if a refresh fails.
+        if (!loadedOnce) {
+          loading.hidden = true;
+          content.hidden = true;
+          errorBox.hidden = false;
+          updated.hidden = true;
+        }
+      });
     }
 
     refresh();
     setInterval(refresh, REFRESH_MS);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        const txt = updated.textContent ?? "";
-        if (!txt) refresh();
-      }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && !loadedOnce) refresh();
     });
-  }
+  })();
 </script>
