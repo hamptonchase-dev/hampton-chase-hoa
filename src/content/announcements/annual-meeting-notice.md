@@ -1,11 +1,9 @@
 ---
 title: "Annual Meeting Notice"
-date: "2026-12-18"
-expires: "2027-02-23"
+date: "2026-12-21"
+expires: "2027-10-11"
 category: "Meetings"
 pinned: false
-sample: true
+sample: false
 ---
-*Sample notice: placeholder text for the board to replace.*
-
-The annual homeowners meeting is planned for **[Annual Meeting Date, Time and Location]**. Formal notice and agenda will be provided as required by the governing documents. Watch the [Calendar](/calendar) for election and nomination deadlines.
+The next Annual Homeowners Meeting is scheduled for **Sunday, October 10, 2027, at 3:00 PM ET** (location TBD). Formal notice, agenda, and location details will be provided by the board in advance as required by the governing documents. Check the [Calendar](/calendar) for updates.

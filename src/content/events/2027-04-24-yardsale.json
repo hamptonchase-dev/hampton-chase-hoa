@@ -1,9 +1,9 @@
 {
   "title": "Spring Community Yard Sale",
   "date": "2027-04-24",
-  "time": "8:00 AM",
+  "time": "8:00 AM ET",
   "type": "Community Event",
-  "location": "[Meeting Location]",
-  "note": "Placeholder date and time.",
-  "placeholder": true
+  "location": "Neighborhood-wide (participating homes)",
+  "note": "Signage guidelines and participation details will be posted closer to the date.",
+  "placeholder": false
 }
