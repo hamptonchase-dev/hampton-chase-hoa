@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import WeatherWidget from "../components/WeatherWidget.astro";
 import { SITE } from "../lib/site";
 import { formatDate, isActive, todayISO } from "../lib/dates";
 
@@ -62,6 +63,8 @@ const quick = [
         ))}
       </ul>
     </section>
+
+    <WeatherWidget />
 
     <div class="mt-12 grid gap-10 lg:grid-cols-3">
       <section aria-labelledby="news-h" class="lg:col-span-2">
